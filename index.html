@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>White Rose</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400&family=Inter:wght@300&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+
+      /* 🌹 BACKGROUND IMAGE (GANTI URL DI SINI) */
+      background: url('https://flowerlinkla.com/wp-content/uploads/2017/07/P5200334-1.jpg') no-repeat center center/cover;
+    }
+
+    /* overlay biar teks tetep kebaca */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(4px);
+      z-index: -1;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .fade {
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px);} 
+      to { opacity: 1; transform: translateY(0);} 
+    }
+
+    /* 🌸 MAWAR KECIL (PARTICLES) */
+    .rose {
+      position: fixed;
+      top: -20px;
+      width: 20px;
+      height: 20px;
+      background-image: url('Wrose.png');
+      background-size: cover;
+      opacity: 0.7;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+
+    .glow {
+      text-shadow: 0 0 15px rgba(255,255,255,0.9);
+    }
+
+  </style>
+</head>
+
+<body class="flex items-center justify-center h-screen text-center">
+
+  <div class="fade">
+    <h1 class="text-4xl font-light mb-6 glow">
+        To you, jelmaan mawar putih hehe
+    </h1>
+
+    <p id="message" class="mb-8 text-gray-600 text-lg transition-all duration-500">
+      Hoping this little note can brighten your day a bit 🌹
+    </p>
+
+    <div class="w-[80%] fade mx-auto p-5 rounded-xl bg-white/70 backdrop-blur-md shadow-md text-gray-700 text-left mb-6 leading-relaxed">
+      <p>
+        Good morning, good afternoon, good evening, and good night<br>
+        <br>       
+        Aku gatau harus bilang apa selain terimakasih<br>
+        Terimakasih karena udah muncul di hidupku<br>
+        Semenjak ada kamu hidup aku berubah banget, totally in a good way<br>
+        I know our boundaries, so lemme just say this:<br>
+        U make me happier, and I hope I can do the same for you<br>
+        <br>
+        And when i met you, i thought to myself, "Wow, kenapa orang seperfect kamu bisa kenal aku"<br>
+        You are so kind, so beautiful, so smart, and so funny Ma Syaa Allah<br>
+        U deserve the best Zahrani Putri heheehe<br>
+        <br>
+        Salam kenal, aku the best HEHEEHEHEHEHEHEHEHE<br>
+      </p>
+    </div>
+
+    <button onclick="newMessage()" 
+      class="px-6 py-2 rounded-full bg-white/70 backdrop-blur-md shadow-md hover:scale-105 transition">
+      Random Messages 🤍
+    </button>
+  </div>
+
+  <script>
+    const messages = [
+      "Hello, kamu amajing",
+      "Don't forget to smile today :)",
+      "Will you be my MBG",
+      "Semangatttssss",
+      "Ziggy zagga, o ziggy zagga",
+      "You can be anything you want",
+      "Don't be afraid to be anything you want",
+      "Radit said, choose people that can you talk with about anything",
+    ];
+
+    function newMessage() {
+      const random = Math.floor(Math.random() * messages.length);
+      const msg = document.getElementById("message");
+      msg.style.opacity = 0;
+
+      setTimeout(() => {
+        msg.innerText = messages[random];
+        msg.style.opacity = 1;
+      }, 300);
+    }
+
+    // 🌸 bikin mawar jatuh kayak bintang
+    function createRose() {
+      const rose = document.createElement('div');
+      rose.classList.add('rose');
+      rose.style.left = Math.random() * window.innerWidth + 'px';
+      rose.style.animationDuration = (6 + Math.random() * 6) + 's';
+      rose.style.opacity = Math.random();
+
+      document.body.appendChild(rose);
+
+      setTimeout(() => {
+        rose.remove();
+      }, 12000);
+    }
+
+    setInterval(createRose, 400);
+  </script>
+
+</body>
+</html>
